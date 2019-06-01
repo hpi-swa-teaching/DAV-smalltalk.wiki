@@ -79,8 +79,8 @@ parser product
 
 ```
 client := WebClient new. 
-client username: 'christopher.aust'.
-client password: 'eq3LzSqQ5n'.
+client username: ''.
+client password: ''.
 url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/111111111111.ics'. 
 
 client initializeFromUrl: url.
@@ -92,8 +92,8 @@ res content.
 
 ```
 client := WebDAVClient new.
-client username: 'christopher.aust'.
-client password: 'eq3LzSqQ5n'.
+client username: ''.
+client password: ''.
 url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
 res := client davPropfind: url namespaces: #() properties: #(). 
 "res content."
