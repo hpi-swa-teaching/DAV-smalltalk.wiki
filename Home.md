@@ -105,3 +105,27 @@ calclient := CalDavClient new.
 result := calclient parseEventsInformation: res content.
 ```
 
+## FETCHING CALENDAR AND EVENTS DATA
+```
+sabre := SabreCalDavClient new.
+sabre username: ''. 
+sabre password: ''. 
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+calData := sabre fetchCalendarDataFrom: url.
+eventData := sabre fetchEventsDataFrom: url.
+```
+
+
+## UPDATING EVENTS DATA
+```
+sabre := SabreCalDavClient new.
+sabre username: ''. 
+sabre password: ''. 
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+
+CalDavClient registerClient: sabre for: url.
+calendar := CalDavCalendar new.
+calendar url: url asUrl.
+
+res := calendar updateEvents.
+```
