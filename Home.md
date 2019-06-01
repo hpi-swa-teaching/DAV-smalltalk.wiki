@@ -75,3 +75,33 @@ parser parse.
 parser product
 ```
 
+## GET SINGE EVENT 
+
+```
+client := WebClient new. 
+client username: 'christopher.aust'.
+client password: 'eq3LzSqQ5n'.
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/111111111111.ics'. 
+
+client initializeFromUrl: url.
+res := client httpGet: url.
+res content.
+```
+
+## EMPTY PROPFIND  (Header Depth: 1 important)
+
+```
+client := WebDAVClient new.
+client username: 'christopher.aust'.
+client password: 'eq3LzSqQ5n'.
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+res := client davPropfind: url namespaces: #() properties: #(). 
+"res content."
+```
+## PARSE EMPTY PROPFIND
+
+```
+calclient := CalDavClient new.
+result := calclient parseEventsInformation: res content.
+```
+
