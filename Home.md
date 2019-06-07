@@ -129,3 +129,29 @@ calendar url: url asUrl.
 
 res := calendar updateEvents.
 ```
+
+## REPORT to get all information about event
+
+```
+client := WebDAVClient new. 
+client username: 'petr.tsayun'. 
+client password: 'JQ3QNP3Fg3'.   
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+ 
+query := CalDAVReportQuery new.
+query queryType: 'c:calendar-query'.
+query initializeFromUrl: url.
+query properties: #('D:getetag' 'D:getlastmodified' 'D:getcontentlength' 'D:getcontenttype').
+query namespaces: #((c 'urn:ietf:params:xml:ns:caldav')).
+	
+filter := Filter new.
+filter type: 'c:comp-filter'.
+filter attributes: #(('name' 'VCALENDAR')).
+query filters: (OrderedCollection new add: filter; yourself).
+query createXmlBody.
+
+client initializeFromUrl: url.
+response := client sendRequest: query.
+
+response content
+```
