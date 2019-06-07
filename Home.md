@@ -134,8 +134,8 @@ res := calendar updateEvents.
 
 ```
 client := WebDAVClient new. 
-client username: 'petr.tsayun'. 
-client password: 'JQ3QNP3Fg3'.   
+client username: ''. 
+client password: ''.   
 url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
  
 query := CalDAVReportQuery new.
