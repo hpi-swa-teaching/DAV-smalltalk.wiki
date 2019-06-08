@@ -41,18 +41,13 @@ client := WebDAVClient new.
 client username: ''. 
 client password: ''.  
 url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
- 
-query := CalDAVReportQuery new.
-query queryType: 'c:calendar-query'.
-query initializeFromUrl: url.
-query properties: #('D:getetag' 'c:calendar-data').
-query namespaces: #((c 'urn:ietf:params:xml:ns:caldav')).
-	
-filter := Filter new.
-filter type: 'c:comp-filter'.
-filter attributes: #(('name' 'VCALENDAR')).
-query filters: (OrderedCollection new add: filter; yourself).
-query createXmlBody.
+
+query := CalDAVReportQuery
+	url: url
+	namespaces: #((c 'urn:ietf:params:xml:ns:caldav'))
+	properties: #('D:getetag' 'c:calendar-data')
+	queryType: 'c:calendar-query'
+	filters: #(('c:comp-filter' #(('name' 'VCALENDAR')))).
 
 client initializeFromUrl: url.
 response := client sendRequest: query.
@@ -60,7 +55,25 @@ response := client sendRequest: query.
 response content
 ```
 
- 
+Alternativ:
+
+```
+client := WebDAVClient new. 
+client username: ''. 
+client password: ''.  
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+
+query := CalDAVReportQuery
+	calendarQueryFromUrl: url
+	namespaces: #((c 'urn:ietf:params:xml:ns:caldav'))
+	properties: #('D:getetag' 'c:calendar-data')
+	filters: #(('c:comp-filter' #(('name' 'VCALENDAR')))).
+
+client initializeFromUrl: url.
+response := client sendRequest: query.
+
+response content
+```
 
 ## Parsing ICCAlendar
 
