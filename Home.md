@@ -168,3 +168,17 @@ response := client sendRequest: query.
 
 response content
 ```
+
+## Create and save event locally
+```
+sabre := SabreCalDavClient new.
+sabre username: ''. 
+sabre password: ''. 
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+
+CalDavClient registerClient: sabre for: url.
+calendar := CalDavCalendar new url: url asUrl.
+
+newEvent := calendar newEvent.
+calendar addEvent: newEvent.
+```
