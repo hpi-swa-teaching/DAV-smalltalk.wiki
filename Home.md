@@ -186,6 +186,7 @@ calendar addEvent: newEvent.
 ## FOR PRESENTATION
 
 ```
+__________________________________
 CREATE CLIENT
 
 client := SabreCalDavClient new.
