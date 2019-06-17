@@ -182,3 +182,40 @@ calendar := CalDavCalendar new url: url asUrl.
 newEvent := calendar newEvent.
 calendar addEvent: newEvent.
 ```
+
+## FOR PRESENTATION
+
+```
+CREATE CLIENT
+
+client := SabreCalDavClient new.
+client username: username. 
+client password: password. 
+url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff'. 
+CalDavClient registerClient: client for: url.
+
+
+
+__________________________________________
+CREATE AND UPDATE CALENDAR
+
+calendar := CalDavCalendar new url: url asUrl.
+calendar updateEvents.
+calendar updateCalendar.
+event := (calendar events at: 1) serverData.
+
+
+___________________________________
+CREATE EVENT
+
+newEvent := calendar newEvent.
+newEvent serverData summary: 'SWT Vortrag'.
+calendar addEvent: newEvent.
+sabre saveEventData: newEvent.
+
+
+_______________________
+UPDATE CALENDAR
+
+calendar updateEvents.
+```
