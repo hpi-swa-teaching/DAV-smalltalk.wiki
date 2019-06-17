@@ -209,7 +209,9 @@ ___________________________________
 CREATE EVENT
 
 newEvent := calendar newEvent.
-newEvent serverData summary: 'SWT Vortrag'.
+newEvent serverData summary: 'Event Description'.
+newEvent serverData start: (DateAndTime year: 2019 month: #June day: 17 hour: 15 minute: 30).
+newEvent serverData end: (DateAndTime year: 2019 month: #June day: 17 hour: 17 minute: 0).
 calendar addEvent: newEvent.
 sabre saveEventData: newEvent.
 
