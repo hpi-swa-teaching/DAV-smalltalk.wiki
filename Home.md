@@ -22,12 +22,10 @@ client username: ''.
 client password: ''.  
 url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
  
-query := DAVPropFindQuery new.
-query initializeFromUrl: url;
+query := DAVPropFindQuery 
 	namespaces: #((cs 'http://calendarserver.org/ns/'));
 	properties: #('cs:getctag').
 
-client initializeFromUrl: url.
 res := client sendRequest: query.
 res content.
 ```
