@@ -213,7 +213,7 @@ newEvent serverData
 	start: (DateAndTime year: 2019 month: #June day: 17 hour: 15 minute: 30);
 	end: (DateAndTime year: 2019 month: #June day: 17 hour: 17 minute: 0).
 calendar addEvent: newEvent.
-sabre saveEventData: newEvent.
+client saveEventData: newEvent.
 
 
 _______________________
