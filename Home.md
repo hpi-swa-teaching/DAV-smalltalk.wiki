@@ -3,28 +3,30 @@ Documentation of our work in progress.
 
 # Request Sending
 
-## Propfind-Request
+## PROPFIND-Request
 
 ```
 client := WebDAVClient new. 
 client username: ''. 
 client password: ''.  
-url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
-res := client davPropfind: url namespaces: #((cs 'http://calendarserver.org/ns/')) properties: #('D:displayname' 'cs:getctag' 'D:sync-token'). 
+url := ''. 
+res := client davPropfind: url
+		namespaces: #((cs 'http://calendarserver.org/ns/'))
+		properties: #('D:displayname' 'cs:getctag' 'D:sync-token'). 
 res content.
 ```
 
-## Propfind-Request Full
+## PROPFIND-Request - Erzeugen eines Query-Objekts
 
 ```
 client := WebDAVClient new. 
 client username: ''. 
 client password: ''.  
-url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+url := ''. 
  
 query := DAVPropFindQuery 
-	namespaces: #((cs 'http://calendarserver.org/ns/'));
-	properties: #('cs:getctag').
+		namespaces: #((cs 'http://calendarserver.org/ns/'));
+		properties: #('cs:getctag').
 
 res := client sendRequest: query.
 res content.
@@ -38,39 +40,34 @@ res content.
 client := WebDAVClient new. 
 client username: ''. 
 client password: ''.  
-url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+url := ''. 
 
-query := CalDAVReportQuery
-	url: url
-	namespaces: #((c 'urn:ietf:params:xml:ns:caldav'))
-	properties: #('D:getetag' 'c:calendar-data')
-	queryType: 'c:calendar-query'
-	filters: #(('c:comp-filter' #(('name' 'VCALENDAR')))).
+response := client davReport: url
+		namespaces: #((c 'urn:ietf:params:xml:ns:caldav'))
+		properties: #('D:getetag' 'c:calendar-data')
+		queryType: 'c:calendar-query'
+		filters: #(('c:comp-filter' #(('name' 'VCALENDAR')))).
 
-client initializeFromUrl: url.
-response := client sendRequest: query.
-
-response content
+response content.
 ```
 
-Alternativ:
+## REPORT-Request - Erzeugen eines Query-Objekts
 
 ```
 client := WebDAVClient new. 
 client username: ''. 
 client password: ''.  
-url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/'. 
+url := ''. 
 
 query := CalDAVReportQuery
-	calendarQueryFromUrl: url
-	namespaces: #((c 'urn:ietf:params:xml:ns:caldav'))
-	properties: #('D:getetag' 'c:calendar-data')
-	filters: #(('c:comp-filter' #(('name' 'VCALENDAR')))).
+		calendarQueryFromUrl: url
+		namespaces: #((c 'urn:ietf:params:xml:ns:caldav'))
+		properties: #('D:getetag' 'c:calendar-data')
+		filters: #(('c:comp-filter' #(('name' 'VCALENDAR')))).
 
-client initializeFromUrl: url.
 response := client sendRequest: query.
 
-response content
+response content.
 ```
 
 ## Parsing ICCAlendar
@@ -86,17 +83,19 @@ parser parse.
 parser product
 ```
 
-## GET SINGE EVENT 
+## GET SINGLE EVENT 
 
 ```
 client := WebClient new. 
 client username: ''.
 client password: ''.
-url := 'https://owncloud.hpi.de/remote.php/dav/calendars/josafat-mattias.burm/swt_shared_by_hendrik.patzlaff/111111111111.ics'. 
+url := ''. "(href of event)" 
 
-client initializeFromUrl: url.
-res := client httpGet: url.
-res content.
+query := DAVGetQuery new.
+query initializeFromUrl: url.
+
+response := client sendRequest: query.
+response content.
 ```
 
 ## EMPTY PROPFIND  (Header Depth: 1 important)
