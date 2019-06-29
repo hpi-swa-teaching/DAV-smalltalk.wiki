@@ -71,7 +71,7 @@ response := client sendRequest: query.
 response content.
 ```
 
-## Parsing ICCAlendar
+## Parsing ICCalendar
 
 ```
 ICCalendarHandParser parseCalendarString: info
