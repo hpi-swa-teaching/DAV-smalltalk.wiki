@@ -218,18 +218,28 @@ calendar updateEvents.
 ## CREATING, PUSHING, UPDATING, SAVING AND DELETING OF EVENTS
 
 ```
-newEvent := calendar createAndPushEventWithSummary: 'Cool Summary'
+newEvent := calendar createAndPushEventWithSummary: 'Some Event'
 	withStartDate:  (DateAndTime year: 2019 month: #June day: 26 hour: 14 minute: 30)
 	withEndDate: (DateAndTime year: 2019 month: #June day: 26 hour: 17 minute: 0)
 	withRecurrence: ICRecurrenceRule weekly.
 
 
-newEvent := calendar createAndPushFullDayEventWithSummary: 'Cool Summary'
+newEvent := calendar createAndPushFullDayEventWithSummary: 'Full day event'
 	withDate:  (Date year: 2019 month: #June day: 26)
 	withRecurrence: ICRecurrenceRule weekly.
 
 
+_________________________
+OVERWRITING ON THE SERVER
+
+newEvent summary: 'Cool Event'.
 newEvent save.
+
+_________________________
+TAKE LATEST VERSION FROM THE SERVER
+
 newEvent update.
+
 newEvent delete.
+
 ```
