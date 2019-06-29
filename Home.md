@@ -213,3 +213,23 @@ UPDATE CALENDAR
 
 calendar updateEvents.
 ```
+
+
+## CREATING, PUSHING, UPDATING, SAVING AND DELETING OF EVENTS
+
+```
+newEvent := calendar createAndPushEventWithSummary: 'Cool Summary'
+	withStartDate:  (DateAndTime year: 2019 month: #June day: 26 hour: 14 minute: 30)
+	withEndDate: (DateAndTime year: 2019 month: #June day: 26 hour: 17 minute: 0)
+	withRecurrence: ICRecurrenceRule weekly.
+
+
+newEvent := calendar createAndPushFullDayEventWithSummary: 'Cool Summary'
+	withDate:  (Date year: 2019 month: #June day: 26)
+	withRecurrence: ICRecurrenceRule weekly.
+
+
+newEvent save.
+newEvent update.
+newEvent delete.
+```
