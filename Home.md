@@ -219,7 +219,7 @@ calendar updateEvents.
 
 ```
 newEvent := calendar createAndPushEventWithSummary: 'Some Event'
-	withStartDate:  (DateAndTime year: 2019 month: #June day: 26 hour: 14 minute: 30)
+	withStartDate: (DateAndTime year: 2019 month: #June day: 26 hour: 14 minute: 30)
 	withEndDate: (DateAndTime year: 2019 month: #June day: 26 hour: 17 minute: 0)
 	withRecurrence: ICRecurrenceRule weekly.
 
