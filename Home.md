@@ -205,7 +205,7 @@ newEvent serverData
 	start: (DateAndTime year: 2019 month: #June day: 17 hour: 15 minute: 30);
 	end: (DateAndTime year: 2019 month: #June day: 17 hour: 17 minute: 0).
 calendar addEvent: newEvent.
-client saveEventData: newEvent.
+client pushEvent: newEvent.
 
 
 _______________________
@@ -218,15 +218,15 @@ calendar updateEvents.
 ## CREATING, PUSHING, UPDATING, SAVING AND DELETING OF EVENTS
 
 ```
-newEvent := calendar createAndPushEventWithSummary: 'Some Event'
-	withStartDate: (DateAndTime year: 2019 month: #June day: 26 hour: 14 minute: 30)
-	withEndDate: (DateAndTime year: 2019 month: #June day: 26 hour: 17 minute: 0)
-	withRecurrence: ICRecurrenceRule weekly.
+newEvent := calendar createAndPushEvent: 'Some Event'
+	StartDate: (DateAndTime year: 2019 month: #June day: 26 hour: 14 minute: 30)
+	EndDate: (DateAndTime year: 2019 month: #June day: 26 hour: 17 minute: 0)
+	Recurrence: ICRecurrenceRule weekly.
 
 
-newEvent := calendar createAndPushFullDayEventWithSummary: 'Full day event'
-	withDate:  (Date year: 2019 month: #June day: 26)
-	withRecurrence: ICRecurrenceRule weekly.
+newEvent := calendar createAndPushFullDayEvent: 'Full day event'
+	Date:  (Date year: 2019 month: #June day: 26)
+	Recurrence: ICRecurrenceRule weekly.
 
 
 _________________________
